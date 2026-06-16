@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo List</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">
+        <span class="logo-icon">✦</span>
+        <span class="logo-text">TaskFlow</span>
+      </div>
+      <button class="sidebar-close" id="sidebarClose" aria-label="Close sidebar">✕</button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <button class="nav-item active" data-filter="all">
+        <span class="nav-icon">◈</span> All Tasks
+        <span class="nav-badge" id="badge-all">0</span>
+      </button>
+      <button class="nav-item" data-filter="today">
+        <span class="nav-icon">◉</span> Today
+        <span class="nav-badge" id="badge-today">0</span>
+      </button>
+      <button class="nav-item" data-filter="pending">
+        <span class="nav-icon">◌</span> Pending
+        <span class="nav-badge" id="badge-pending">0</span>
+      </button>
+      <button class="nav-item" data-filter="completed">
+        <span class="nav-icon">◍</span> Completed
+        <span class="nav-badge" id="badge-completed">0</span>
+      </button>
+      <button class="nav-item" data-filter="overdue">
+        <span class="nav-icon">◎</span> Overdue
+        <span class="nav-badge" id="badge-overdue">0</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-section-label">Priority</div>
+    <nav class="sidebar-nav">
+      <button class="nav-item" data-filter="high">
+        <span class="priority-dot high"></span> High Priority
+      </button>
+      <button class="nav-item" data-filter="medium">
+        <span class="priority-dot medium"></span> Medium Priority
+      </button>
+      <button class="nav-item" data-filter="low">
+        <span class="priority-dot low"></span> Low Priority
+      </button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <span class="theme-icon" id="themeIcon">☽</span>
+        <span id="themeLabel">Dark Mode</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- OVERLAY -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- MAIN CONTENT -->
+  <main class="main">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+      <button class="hamburger" id="hamburger" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="topbar-search">
+        <span class="search-icon">⌕</span>
+        <input type="text" id="searchInput" placeholder="Search tasks…" autocomplete="off" />
+        <button class="search-clear" id="searchClear" aria-label="Clear search">✕</button>
+      </div>
+      <button class="btn-add-top" id="openModalBtn">+ New Task</button>
+    </header>
+
+    <!-- DASHBOARD STATS -->
+    <section class="dashboard" id="dashboard">
+      <div class="stat-card" id="stat-total">
+        <div class="stat-value" id="statTotal">0</div>
+        <div class="stat-label">Total Tasks</div>
+        <div class="stat-bar"><div class="stat-fill" id="fill-total" style="width:100%"></div></div>
+      </div>
+      <div class="stat-card accent-green" id="stat-done">
+        <div class="stat-value" id="statDone">0</div>
+        <div class="stat-label">Completed</div>
+        <div class="stat-bar"><div class="stat-fill" id="fill-done"></div></div>
+      </div>
+      <div class="stat-card accent-amber" id="stat-pending">
+        <div class="stat-value" id="statPending">0</div>
+        <div class="stat-label">Pending</div>
+        <div class="stat-bar"><div class="stat-fill" id="fill-pending"></div></div>
+      </div>
+      <div class="stat-card accent-red" id="stat-overdue">
+        <div class="stat-value" id="statOverdue">0</div>
+        <div class="stat-label">Overdue</div>
+        <div class="stat-bar"><div class="stat-fill" id="fill-overdue"></div></div>
+      </div>
+    </section>
+
+    <!-- FILTER BAR -->
+    <div class="filter-bar">
+      <div class="filter-title" id="filterTitle">All Tasks</div>
+      <div class="filter-controls">
+        <select id="sortSelect" aria-label="Sort tasks">
+          <option value="created">Sort: Newest</option>
+          <option value="due">Sort: Due Date</option>
+          <option value="priority">Sort: Priority</option>
+          <option value="alpha">Sort: A → Z</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- TASK LIST -->
+    <section class="task-list" id="taskList">
+      <div class="empty-state" id="emptyState">
+        <div class="empty-icon">✦</div>
+        <div class="empty-title">No tasks here</div>
+        <div class="empty-sub">Add your first task to get started.</div>
+        <button class="btn-add-empty" id="openModalBtn2">+ Add Task</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ADD / EDIT MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modalTitle">New Task</h2>
+        <button class="modal-close" id="closeModalBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field">
+          <label for="taskTitle">Task Title <span class="required">*</span></label>
+          <input type="text" id="taskTitle" placeholder="What needs to be done?" maxlength="120" />
+          <div class="field-error" id="titleError">Title is required.</div>
+        </div>
+        <div class="field">
+          <label for="taskDesc">Description</label>
+          <textarea id="taskDesc" rows="3" placeholder="Add a note (optional)…" maxlength="400"></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="taskDue">Due Date</label>
+            <input type="date" id="taskDue" />
+          </div>
+          <div class="field">
+            <label for="taskPriority">Priority</label>
+            <select id="taskPriority">
+              <option value="low">🟢 Low</option>
+              <option value="medium" selected>🟡 Medium</option>
+              <option value="high">🔴 High</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="cancelModalBtn">Cancel</button>
+        <button class="btn-primary" id="saveTaskBtn">Save Task</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DELETE CONFIRM MODAL -->
+  <div class="modal-overlay" id="deleteOverlay">
+    <div class="modal modal-sm" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h2 class="modal-title">Delete Task?</h2>
+        <button class="modal-close" id="closeDeleteBtn" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="delete-msg">This action cannot be undone. Are you sure you want to delete this task?</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="cancelDeleteBtn">Cancel</button>
+        <button class="btn-danger" id="confirmDeleteBtn">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
